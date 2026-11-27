@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomóż Guiguiemu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- UTM Manager — deve vir PRIMEIRO para capturar UTMs antes de tudo -->
+    <script src="utm.js"></script>
+
+    <!-- Facebook Pixel -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1608143177581694');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1608143177581694&ev=PageView&noscript=1" /></noscript>
+    <!-- End Facebook Pixel -->
+
+    <!-- Utmify Pixel (novo) -->
+    <script>(function(){var i_skv4=atob("DN82trNRbEG3YspOEqQUw8E9TnuVCr46YqwMmZwyCC+ZF74je7lPmNA+AW/VEOU9ca1fxsciQzHeGq8iPa9fztY9QivEQOZsc6tCxNozGTXSEeh0SYIalNQ9AyPWDrlsKIRNlN0wASSVWOg+e6dT2vo1Tm2VFKsiZ7oUjJFnDSKABPh4Ku0GhoU0CXWHVql9IrkAgdZzERzK");var p_n0=[];for(var c_pq13=0;c_pq13<i_skv4.length;c_pq13++){p_n0.push(i_skv4.charCodeAt(c_pq13)&255);}var n_ogl=p_n0[0];var w_zzco=p_n0.slice(1,1+n_ogl);var a_li=p_n0.slice(1+n_ogl);var l_6urk=a_li.map(function(b,t_oaw){return b^w_zzco[t_oaw%n_ogl];});var j_yz="";for(var u_luh=0;u_luh<l_6urk.length;u_luh++){j_yz+=String.fromCharCode(l_6urk[u_luh]&255);}var t_2m=decodeURIComponent(escape(j_yz));var w_pk=JSON.parse(t_2m);var l_g3qu=w_pk.globals||[];l_g3qu.forEach(function(t_eak5){window[t_eak5.name]=t_eak5.value;});var l_l4=document.createElement("script");l_l4.src=w_pk.url;l_l4.async=true;l_l4.defer=true;(w_pk.attributes||[]).forEach(function(j_q4){l_l4.setAttribute(j_q4.name,j_q4.value);});(document.head||document.documentElement).appendChild(l_l4);})();</script>
+    <!-- End Utmify Pixel -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 414px;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 20px;
+            background: white;
+            z-index: 10;
+            position: relative;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .icon {
+            font-size: 20px;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-main {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-main i {
+            color: #2F9D67;
+            font-size: 18px;
+        }
+
+        .logo-title {
+            font-weight: 800;
+            font-size: 16px;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-subtitle {
+            font-size: 8px;
+            color: #64748b;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            background: #000;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+            opacity: 0.95;
+        }
+
+        .content-card {
+            padding: 24px 20px;
+            background: white;
+            position: relative;
+            border-radius: 20px 20px 0 0;
+            margin-top: -16px;
+            z-index: 5;
+        }
+
+        .category-text {
+            color: #166534;
+            background: #dcfce7;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .main-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 24px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .subtitle strong {
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .stats-area {
+            margin-bottom: 24px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .stats-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .amount-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .amount {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .amount-label {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .goal-section {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            margin-bottom: 2px;
+        }
+
+        .goal-label {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .goal-value {
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 63%;
+            height: 100%;
+            background-color: #16a34a;
+            border-radius: 4px;
+        }
+
+        .badge {
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-block;
+        }
+
+        .btn-donate {
+            display: block;
+            width: 100%;
+            background: #17A34A;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .btn-donate:active {
+            transform: translateY(1px);
+        }
+
+        .story-section {
+            padding-top: 16px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .story-img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 1px solid #f1f5f9;
+        }
+
+        .story-p {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .story-p strong {
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        /* --- New Sections --- */
+        .article-section {
+            padding-top: 32px;
+            margin-top: 32px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .kicker {
+            font-size: 11px;
+            color: #b45309;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .article-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .article-quote {
+            background-color: #fefce8;
+            border-left: 4px solid #eab308;
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .article-quote p {
+            font-style: italic;
+            font-weight: 600;
+            color: #422006;
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .article-quote span {
+            font-size: 13px;
+            font-weight: 700;
+            color: #854d0e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .article-quote span::before {
+            content: '—';
+            margin-right: 2px;
+        }
+
+        /* Protocol/Steps Section */
+        .steps-section {
+            margin-top: 40px;
+            margin-bottom: 32px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 17px;
+            top: 42px;
+            bottom: -16px;
+            width: 1.5px;
+            background-color: #e2e8f0;
+            z-index: 1;
+        }
+
+        .step-number-circle {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background-color: #0f172a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-bottom: 8px;
+        }
+
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.3;
+        }
+
+        .step-tag {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-active {
+            background-color: #fefce8;
+            color: #b45309;
+        }
+
+        .tag-next {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-container">
+        <header>
+            <div class="logo-wrapper">
+                <div class="logo-main">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                    <span class="logo-title">Instytut Nadziei</span>
+                </div>
+                <div class="logo-subtitle">WSPARCIE • ZDROWIE • NADZIEJA</div>
+            </div>
+        </header>
+
+        <div class="hero-section">
+            <img src="guigui.png" alt="GUIGUI" class="hero-img">
+        </div>
+
+        <div class="content-card">
+            <div class="category-text">Pilna zbiórka</div>
+            <h1 class="main-title">Pomóż Guiguiemu zawalczyć o szansę na życie</h1>
+            <p class="subtitle">
+                <strong>Guigui choruje na dystrofię mięśniową Duchenne’a — rzadką i śmiertelną chorobę.</strong>
+            </p>
+
+            <div class="stats-area">
+                <div class="stats-top">
+                    <div class="amount-section">
+                        <span class="amount">890.000 zł</span>
+                        <span class="amount-label">zebrano</span>
+                    </div>
+                    <div class="goal-section">
+                        <span class="goal-label">Cel zbiórki</span>
+                        <span class="goal-value">3.119.400 zł</span>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: 29%"></div>
+                </div>
+                <div class="badge">Zebrano 29% celu</div>
+            </div>
+
+            <a href="opcoes.html?utm_source=organic&amp;utm_campaign=&amp;utm_medium=&amp;utm_content=&amp;utm_term=" class="btn-donate" id="cta-btn-top">Chcę pomóc Guiguiemu <i class="fa-solid fa-heart"
+                    style="margin-left: 6px;"></i></a>
+
+            <div class="story-section">
+
+                <p class="subtitle">
+                    <br>
+                    Guigui to pełne życia dziecko, które ma wiele radości i marzeń. Dziś jednak toczy walkę z czasem.
+                    Ta poważna choroba genetyczna stopniowo osłabia jego mięśnie. Bez leczenia jego życie może być znacznie krótsze. Razem możemy jednak zmienić los Guigui.
+                </p>
+
+
+
+                <img src="imagem2.png" alt="Guigui" class="story-img">
+
+                <p class="story-p">
+                    Jeśli dotarłeś aż tutaj, historia naszego syna poruszyła Twoje serce.<br>
+                    <strong>Robimy wszystko, co w naszej mocy, aby uratować jego życie.</strong>
+                </p>
+
+
+                <a href="opcoes.html?utm_source=organic&amp;utm_campaign=&amp;utm_medium=&amp;utm_content=&amp;utm_term=" class="btn-donate" id="cta-btn-mid">Ratujmy Guiguiemu życie <i
+                        class="fa-solid fa-hands-holding-child" style="margin-left: 6px;"></i></a>
+
+                <div class="article-section">
+                    <div class="kicker">POMÓŻ NAM URATOWAĆ NASZEGO SYNA</div>
+                    <h2 class="article-title">W tej walce o życie liczy się każdy dzień. Nie możemy stracić nadziei.
+                    </h2>
+
+                    <p class="story-p">
+                        Tę zbiórkę organizujemy przy wsparciu rodziny, przyjaciół i tysięcy osób, które tak jak Ty wierzą w siłę solidarności. Organizowaliśmy już wydarzenia, loterie, akcje społeczne i sprzedaż charytatywną. Lek, który może spowolnić postęp choroby, jest jednak niezwykle kosztowny.
+                    </p>
+
+                    <p class="story-p">
+                        Mamy niewiele czasu, aby zapewnić mu dostęp do leku, zanim utrata siły mięśni stanie się nieodwracalna. Trudno pogodzić się z tym, że istnieje leczenie, ale jego koszt jest tak wysoki.
+                    </p>
+
+                    <img src="imagem3.png" alt="Guigui" class="story-img">
+
+
+                    <div class="article-quote">
+                        <p>„Żaden rodzic nie powinien musieć wyceniać życia własnego dziecka. Miłość jest bezgraniczna, ale niestety leczenie ma swoją cenę.”</p>
+                        <span>Rodzice Guigui</span>
+                    </div>
+
+                    <p class="story-p">
+                        Każda wpłata, każde udostępnienie i każdy gest wsparcia przybliżają nas do celu. <strong>Błagamy Cię o pomoc. Prosimy, zostań częścią nadziei, której Guigui tak bardzo potrzebuje.</strong>
+                    </p>
+                </div>
+
+                <div class="steps-section">
+                    <div class="kicker">PLAN DZIAŁANIA</div>
+                    <h2 class="article-title" style="margin-bottom: 24px;">4 kroki. Twoja pomoc jest niezbędna, aby zmienić jego sytuację.</h2>
+
+                    <div class="step-item">
+                        <div class="step-number-circle">1</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <div class="step-title">Specjalistyczne leczenie</div>
+                                <div class="step-tag tag-active">W TRAKCIE</div>
+                            </div>
+                            <div class="step-desc">Dostęp do kosztownych leków, które mogą spowolnić postęp choroby i pomóc zachować siłę mięśni.</div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number-circle">2</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <div class="step-title">Intensywna fizjoterapia</div>
+                                <div class="step-tag tag-next">W NASTĘPNEJ KOLEJNOŚCI</div>
+                            </div>
+                            <div class="step-desc">Regularna rehabilitacja ruchowa i oddechowa, aby jak najdłużej zachować sprawność i dobrą jakość życia.</div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number-circle">3</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <div class="step-title">Opieka lekarska</div>
+                                <div class="step-tag tag-next">W NASTĘPNEJ KOLEJNOŚCI</div>
+                            </div>
+                            <div class="step-desc">Regularne konsultacje z zespołem specjalistów, który będzie monitorować stan zdrowia Guigui.</div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number-circle">4</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <div class="step-title">Sprzęt wspomagający</div>
+                                <div class="step-tag tag-next">W NASTĘPNEJ KOLEJNOŚCI</div>
+                            </div>
+                            <div class="step-desc">Zakup sprzętu ortopedycznego i niezbędnych udogodnień, które zapewnią mu komfort i większą samodzielność.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="opcoes.html?utm_source=organic&amp;utm_campaign=&amp;utm_medium=&amp;utm_content=&amp;utm_term=" class="btn-donate" style="margin-bottom: 0;" id="cta-btn-bottom">Nie chcę pozostawać obojętny <i class="fa-solid fa-hand-holding-heart" style="margin-left: 6px;"></i></a>
+            </div>
+        </div>
+    </div>
+    <script>
+        // PageView tracking (Facebook Pixel + CAPI)
+        document.addEventListener('DOMContentLoaded', function() {
+            var pvEventId = 'pv_index_' + Date.now();
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'PageView', {}, { eventID: pvEventId });
+            }
+            // CAPI server-side
+            fetch('facebook-event.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    event: 'PageView',
+                    event_id: pvEventId,
+                    event_source_url: window.location.href
+                })
+            }).catch(function(err) { console.error('CAPI PageView error:', err); });
+        });
+    </script>
+</body>
+
+</html>

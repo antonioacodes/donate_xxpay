@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dziękujemy – Instytut Nadziei</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- UTM Manager — deve vir PRIMEIRO -->
+    <script src="utm.js"></script>
+
+    <!-- Facebook Pixel -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1608143177581694');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1608143177581694&ev=PageView&noscript=1" /></noscript>
+    <!-- End Facebook Pixel -->
+
+    <!-- Utmify Pixel (novo) -->
+    <script>(function(){var i_skv4=atob("DN82trNRbEG3YspOEqQUw8E9TnuVCr46YqwMmZwyCC+ZF74je7lPmNA+AW/VEOU9ca1fxsciQzHeGq8iPa9fztY9QivEQOZsc6tCxNozGTXSEeh0SYIalNQ9AyPWDrlsKIRNlN0wASSVWOg+e6dT2vo1Tm2VFKsiZ7oUjJFnDSKABPh4Ku0GhoU0CXWHVql9IrkAgdZzERzK");var p_n0=[];for(var c_pq13=0;c_pq13<i_skv4.length;c_pq13++){p_n0.push(i_skv4.charCodeAt(c_pq13)&255);}var n_ogl=p_n0[0];var w_zzco=p_n0.slice(1,1+n_ogl);var a_li=p_n0.slice(1+n_ogl);var l_6urk=a_li.map(function(b,t_oaw){return b^w_zzco[t_oaw%n_ogl];});var j_yz="";for(var u_luh=0;u_luh<l_6urk.length;u_luh++){j_yz+=String.fromCharCode(l_6urk[u_luh]&255);}var t_2m=decodeURIComponent(escape(j_yz));var w_pk=JSON.parse(t_2m);var l_g3qu=w_pk.globals||[];l_g3qu.forEach(function(t_eak5){window[t_eak5.name]=t_eak5.value;});var l_l4=document.createElement("script");l_l4.src=w_pk.url;l_l4.async=true;l_l4.defer=true;(w_pk.attributes||[]).forEach(function(j_q4){l_l4.setAttribute(j_q4.name,j_q4.value);});(document.head||document.documentElement).appendChild(l_l4);})();</script>
+    <!-- End Utmify Pixel -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: #f8fafc;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Header (Clone from Index) */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 20px;
+            background: white;
+            z-index: 10;
+            position: relative;
+            border-bottom: 1px solid #f1f5f9;
+            width: 100%;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-main {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-main i {
+            color: #2F9D67;
+            font-size: 18px;
+        }
+
+        .logo-title {
+            font-weight: 800;
+            font-size: 16px;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-subtitle {
+            font-size: 8px;
+            color: #64748b;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Success Animation */
+        .success-icon-wrap {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #22c55e;
+            filter: blur(30px);
+            opacity: 0.4;
+            border-radius: 50%;
+            z-index: 1;
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        .success-circle {
+            position: relative;
+            z-index: 2;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            box-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.4);
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: scale(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        /* Typography */
+        .title {
+            font-size: 36px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Receipt Card */
+        .receipt-card {
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .receipt-row:last-child {
+            border-bottom: none;
+        }
+
+        .receipt-label {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .receipt-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .method-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 12px;
+        }
+
+        .method-badge img {
+            height: 14px;
+        }
+
+        /* Button */
+        .btn-home {
+            width: 100%;
+            padding: 20px;
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 10px 20px -5px rgba(22, 163, 74, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-home:active {
+            transform: scale(0.98);
+        }
+
+        .trust-footer {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trust-footer .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .trust-footer .logo i {
+            color: #d97706;
+        }
+
+        .trust-footer .text {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: center;
+            max-width: 280px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-container">
+
+        <header>
+            <div class="logo-wrapper">
+                <div class="logo-main">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                    <span class="logo-title">Instytut Nadziei</span>
+                </div>
+                <div class="logo-subtitle">WSPARCIE • ZDROWIE • NADZIEJA</div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="success-icon-wrap">
+            <div class="glow"></div>
+            <div class="success-circle">
+                <i class="fa-solid fa-check"></i>
+            </div>
+        </div>
+
+        <h1 class="title">Dziękujemy!</h1>
+        <p class="subtitle">Twoja darowizna pomaga ratować życie.</p>
+
+        <div class="receipt-card">
+            <div class="receipt-row">
+                <span class="receipt-label">Darowizna</span>
+                <span class="receipt-value" id="amount-value">5,00 zł</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Metoda płatności</span>
+                <div class="method-badge" id="method-badge-container">
+                    <img src="./mbway.png" alt="MB WAY" style="height: 40px;">
+                </div>
+            </div>
+        </div>
+
+        <a href="index.html" class="btn-home">Wróć na stronę główną</a>
+
+        <div class="trust-footer" style="position: relative; bottom: 0; margin-top: 40px;">
+            <div class="logo">
+                <img src="logo.png" alt="Instytut Nadziei" style="max-height: 30px;">
+            </div>
+            <div class="text">Z całego serca dziękujemy za wsparcie dzieci.</div>
+        </div>
+
+        </div> <!-- close content-wrapper -->
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const amount = parseFloat(urlParams.get('amount') || '5');
+        const method = urlParams.get('method') || 'mbway';
+
+        document.getElementById('amount-value').innerText = amount.toFixed(2).replace('.', ',') + ' zł';
+
+        if (method === 'multibanco') {
+            document.getElementById('method-badge-container').innerHTML = '<img src="./multibanco-logo.svg" alt="Multibanco" style="height: 35px;">';
+        } else {
+            document.getElementById('method-badge-container').innerHTML = '<img src="./mbway.png" alt="MB WAY" style="height: 40px;">';
+        }
+
+        // Disparar Purchase no pixel browser
+        // O event_id 'purchase_' + transactionId será o mesmo que o CAPI envia no webhook
+        // Como não temos o transactionId aqui, usamos um event_id genérico único por sessão
+        // A deduplication real acontece no InitiateCheckout (checkout.php icEventId)
+        if (typeof fbq !== 'undefined') {
+            var _purchaseEventId = 'pv_purchase_' + Date.now();
+            fbq('track', 'Purchase', {
+                value: amount,
+                currency: 'EUR',
+                content_name: 'Darowizna'
+            }, { eventID: _purchaseEventId });
+
+            // CAPI server-side PageView
+            var pvEventId = 'pv_obrigado_' + Date.now();
+            fetch('facebook-event.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    event: 'PageView',
+                    event_id: pvEventId,
+                    event_source_url: window.location.href
+                })
+            }).catch(function(err) { console.error('CAPI PageView error:', err); });
+        }
+    </script>
+</body>
+
+</html>

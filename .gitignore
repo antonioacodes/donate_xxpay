@@ -1,0 +1,8 @@
+/vorkpay.php
+/vorkpay-integration/
+/donate-acodes-pro.tar.gz
+/transactions/
+/.kpaflow/
+.DS_Store
+.env
+.env.*
