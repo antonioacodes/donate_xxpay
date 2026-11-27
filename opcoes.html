@@ -295,7 +295,7 @@
             // Disparar AddToCart no pixel (valor selecionado)
             if (typeof fbq !== 'undefined') {
                 var _atcEventId = 'atc_' + amount + '_' + Date.now();
-                fbq('track', 'AddToCart', { value: amount, currency: 'EUR', content_name: 'Donativo' }, { eventID: _atcEventId });
+                fbq('track', 'AddToCart', { value: amount, currency: 'PLN', content_name: 'Donativo' }, { eventID: _atcEventId });
             }
             // Navegar com UTMs preservadas
             if (window.UTMManager) {

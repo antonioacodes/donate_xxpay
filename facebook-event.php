@@ -17,10 +17,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 require_once __DIR__ . '/facebook-capi.php';
+require_once __DIR__ . '/xxpay.php';
 
 // Configuração - colocar no .env em produção
-$PIXEL_ID = '1654827149412456';
-$ACCESS_TOKEN = 'EAAsyvqZACFQQBSvEcqZC3Ic3QSSRbt8wnyowZBtQf9vLe5RIkz37KPk1WFKeP8znVLXGBehmnZADyCaIjGEabuUswI83ZB5PZCfN6EEquxI87KbG3dvHaZAMLUsDMSQHCbcJS6tO6d7C6yVyk1wA5oGSzxDrvJls3bdqRgcg7TlzyKye4kUY6gj8Q1MZC0ONswPIGwZDZD';
+$PIXEL_ID = settings()['facebook_pixel_id'] ?? '';
+$ACCESS_TOKEN = settings()['facebook_access_token'] ?? '';
 
 // Apenas POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -40,7 +41,7 @@ $eventName = $data['event'] ?? '';
 $eventId = $data['event_id'] ?? uniqid('evt_');
 $pageUrl = $data['event_source_url'] ?? 'https://donativo.pt';
 $value = floatval($data['value'] ?? 0);
-$currency = $data['currency'] ?? 'EUR';
+$currency = 'PLN';
 $orderId = $data['order_id'] ?? '';
 
 // User data
@@ -59,6 +60,8 @@ if (empty($userData['fbc']) && !empty($_GET['fbclid'])) {
     $timestamp = floor(microtime(true));
     $userData['fbc'] = 'fb.1.' . $timestamp . '.' . $_GET['fbclid'];
 }
+
+if ($PIXEL_ID === '' || $ACCESS_TOKEN === '') json_response(503, ['success' => false, 'message' => 'Facebook CAPI não configurado']);
 
 // Inicializar CAPI
 $capi = new FacebookCAPI($PIXEL_ID, $ACCESS_TOKEN, false);
